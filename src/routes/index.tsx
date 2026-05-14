@@ -10,6 +10,12 @@ import {
 import { Menu, X, Send, Instagram } from "lucide-react";
 import nailsBadge from "@/assets/badge-nails.png";
 import crownBadge from "@/assets/badge-crown.png";
+import authorKsenia from "@/assets/author-ksenia.png";
+import reviewDiana from "@/assets/review-diana.jpg";
+import reviewNatalya from "@/assets/review-natalya.jpg";
+import reviewOlga from "@/assets/review-olga.jpg";
+import reviewNadezhda from "@/assets/review-nadezhda.jpg";
+import reviewZhenya from "@/assets/review-zhenya.jpg";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -134,9 +140,6 @@ function Hero() {
           </a>
         </div>
 
-        <p className="mt-6 max-w-md font-mono text-[11px] text-foreground/50">
-          // живой формат, без записей. когда будет следующий повтор — пока неизвестно.
-        </p>
       </div>
     </section>
   );
@@ -427,14 +430,9 @@ function Author() {
 
         {/* Quote first */}
         <blockquote className="border-magenta bg-pink-soft mt-8 rounded-r-2xl border-l-4 p-6 font-serif text-lg italic leading-snug sm:text-xl">
-          «Шквал новостей вокруг искусственного интеллекта часто не вдохновляет его изучать,
-          а усиливает тревогу и беспокойство. А объём новой информации создает ощущение,
-          что нужно очень много времени и сил, чтобы эти навыки развивать.
-          <br />
-          <br />
-          Я решила создать формат, в котором можно в поддерживающей атмосфере взять фокус
-          на те инструменты, которые нужны именно тебе, и осваивать их в своем темпе и
-          с экспертной поддержкой, когда она нужна.»
+          «У тех кто осваивает ИИ без технического опыта, но с продуктовой, проджектовой
+          или другой отраслевой экспертизой — большое преимущество перед технарями.
+          И это преимущество имеет смысл наконец-то использовать.»
         </blockquote>
 
         {/* Card */}
@@ -442,9 +440,11 @@ function Author() {
           <div className="grid gap-6 sm:grid-cols-[auto_1fr] sm:gap-8 sm:items-start">
             <div className="relative mx-auto sm:mx-0">
               <div className="bg-gradient-brand absolute -inset-2 -z-10 rounded-full opacity-50 blur-xl" />
-              <div className="bg-gradient-brand ring-cream flex h-32 w-32 items-center justify-center rounded-full font-serif text-4xl font-semibold text-white shadow-xl ring-4 sm:h-36 sm:w-36">
-                КТ
-              </div>
+              <img
+                src={authorKsenia}
+                alt="Ксения Ткачёва"
+                className="ring-cream h-32 w-32 rounded-full object-cover shadow-xl ring-4 sm:h-36 sm:w-36"
+              />
             </div>
             <div>
               <h3 className="font-serif text-3xl leading-tight sm:text-4xl">Ксения Ткачёва</h3>
