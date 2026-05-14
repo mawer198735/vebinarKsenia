@@ -493,6 +493,7 @@ type Review = {
   role: string;
   handle: string;
   url: string;
+  photo: string;
   text: React.ReactNode;
   tint: string;
 };
@@ -503,6 +504,7 @@ const REVIEWS: Review[] = [
     role: "предприниматель",
     handle: "@dimakhortova",
     url: "https://instagram.com/dimakhortova",
+    photo: reviewDiana,
     tint: "bg-pink-soft",
     text: (
       <>
@@ -517,6 +519,7 @@ const REVIEWS: Review[] = [
     role: "соучредитель школы музыки Марс",
     handle: "@nnatalyy",
     url: "https://t.me/nnatalyy",
+    photo: reviewNatalya,
     tint: "bg-mint-soft",
     text: (
       <>
@@ -530,6 +533,7 @@ const REVIEWS: Review[] = [
     role: "Finance Manager",
     handle: "@olgiva2012",
     url: "https://instagram.com/olgiva2012",
+    photo: reviewOlga,
     tint: "bg-sky-soft",
     text: (
       <>
@@ -543,6 +547,7 @@ const REVIEWS: Review[] = [
     role: "Social Media Strategist",
     handle: "@dyshez",
     url: "https://instagram.com/dyshez",
+    photo: reviewNadezhda,
     tint: "bg-gold-soft",
     text: (
       <>
@@ -557,6 +562,7 @@ const REVIEWS: Review[] = [
     role: "Product & Marketing Lead",
     handle: "@tariquinn",
     url: "https://instagram.com/tariquinn",
+    photo: reviewZhenya,
     tint: "bg-coral-soft",
     text: (
       <>
@@ -571,11 +577,12 @@ function ReviewCard({ r }: { r: Review }) {
   return (
     <div className="bg-background flex h-full flex-col rounded-3xl p-6 ring-1 ring-foreground/10 sm:p-7">
       <div className="flex items-start gap-3">
-        <div
-          className={`${r.tint} flex h-12 w-12 shrink-0 items-center justify-center rounded-full font-serif text-lg font-semibold ring-2 ring-background`}
-        >
-          {r.name.charAt(0)}
-        </div>
+        <img
+          src={r.photo}
+          alt={r.name}
+          loading="lazy"
+          className={`${r.tint} h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-background`}
+        />
         <div className="flex-1">
           <div className="text-[15px] font-semibold leading-tight">
             {r.name}
