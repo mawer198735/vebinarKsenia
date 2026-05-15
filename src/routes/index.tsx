@@ -111,7 +111,7 @@ function Hero() {
       <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-8 sm:py-14 lg:px-12">
         <span className="inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-cream px-3 py-1 font-mono text-[11px] uppercase tracking-wider">
           <span className="bg-gradient-brand h-1.5 w-1.5 animate-pulse rounded-full" />
-          Живые вебинары · 30 и 31 мая
+          Живые вебинары · 5 и 6 июня
         </span>
 
         <h1 className="mt-6 font-serif text-[clamp(2.25rem,6.5vw,5.5rem)] leading-[1.04] tracking-tight">
@@ -341,7 +341,7 @@ function Program() {
             badgeAlt="Pixel-art маникюр — превосходство"
             num="01"
             title="Claude Code: базовый минимум"
-            date="30 мая · 18:00 · 1,5 часа + Q&A · €50"
+            date="5 июня · 18:00 · 1,5 часа + Q&A · €50"
             intro="Без этой базы AI-разработка разваливается. Один раз настроить — и дальше работать спокойно."
             items={w1}
             bonus="список 100 идей что можно создать с Claude Code, Obsidian и Cursor"
@@ -351,7 +351,7 @@ function Program() {
             badgeAlt="Pixel-art победительница в короне"
             num="02"
             title="Claude Code: роскошный максимум"
-            date="31 мая · 18:00 · 1,5 часа + Q&A · €50"
+            date="6 июня · 18:00 · 1,5 часа + Q&A · €50"
             intro="Больше всего времени нужно потратить на дизайн и планирование. Код потом допишет AI."
             items={w2}
             bonus="надо написать текст"
@@ -374,7 +374,7 @@ function Pricing() {
           </div>
           <div className="mt-3 font-serif text-5xl leading-none sm:text-6xl">€50</div>
           <div className="mt-3 text-base text-foreground/80">«Базовый минимум»</div>
-          <div className="mt-1 font-mono text-[11px] text-foreground/55">30 мая</div>
+          <div className="mt-1 font-mono text-[11px] text-foreground/55">5 июня</div>
         </div>
         <div className="bg-gradient-brand relative flex flex-col items-center rounded-3xl p-6 text-center text-white ring-1 ring-foreground/10 sm:p-8">
           <span className="bg-foreground text-cream absolute -top-3 rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-widest">
@@ -384,7 +384,7 @@ function Pricing() {
             Оба вебинара
           </div>
           <div className="mt-3 font-serif text-5xl leading-none sm:text-6xl">€90</div>
-          <div className="mt-3 text-base text-white/90">30 и 31 мая</div>
+          <div className="mt-3 text-base text-white/90">5 и 6 июня</div>
           <div className="mt-1 font-mono text-[11px] text-white/70">самый частый выбор</div>
         </div>
         <div className="bg-cream relative flex flex-col items-center rounded-3xl p-6 text-center ring-1 ring-foreground/10 sm:p-8">
@@ -393,7 +393,7 @@ function Pricing() {
           </div>
           <div className="mt-3 font-serif text-5xl leading-none sm:text-6xl">€50</div>
           <div className="mt-3 text-base text-foreground/80">«Роскошный максимум»</div>
-          <div className="mt-1 font-mono text-[11px] text-foreground/55">31 мая</div>
+          <div className="mt-1 font-mono text-[11px] text-foreground/55">6 июня</div>
         </div>
       </div>
       <p className="mt-6 text-center font-mono text-[11px] uppercase tracking-widest text-foreground/55">
@@ -696,7 +696,7 @@ function Final() {
                 Два вечера, после которых вы понимаете AI-разработку
               </h3>
               <p className="mt-4 text-[15px] leading-relaxed text-white/85 sm:text-base">
-                30 и 31 мая. Живые эфиры с Q&A, записи на месяц. €50 за один вебинар,
+                5 и 6 июня. Живые эфиры с Q&A. €50 за один вебинар,
                 €90 за оба.
               </p>
             </div>
