@@ -320,15 +320,21 @@ function ProgramCard({
   items: ProgramItem[];
   bonus: React.ReactNode;
 }) {
+  const cardRef = useRef<HTMLElement>(null);
+  const p = useScrollProgress(cardRef);
   return (
-    <article className="bg-cream relative flex h-full flex-col rounded-3xl p-6 ring-1 ring-foreground/10 sm:p-10">
+    <article ref={cardRef} className="bg-cream relative flex h-full flex-col rounded-3xl p-6 ring-1 ring-foreground/10 sm:p-10">
       <img
         src={badge}
         alt={badgeAlt}
         loading="lazy"
         width={512}
         height={512}
-        className="pointer-events-none absolute -top-12 -right-6 h-32 w-32 rotate-6 object-contain drop-shadow-xl sm:-top-16 sm:-right-10 sm:h-44 sm:w-44"
+        className="pointer-events-none absolute -top-12 -right-6 h-32 w-32 object-contain drop-shadow-xl sm:-top-16 sm:-right-10 sm:h-44 sm:w-44"
+        style={{
+          transform: `rotate(${-10 + p * 25}deg) translateY(${(0.5 - p) * 20}px)`,
+          transition: "transform 0.15s linear",
+        }}
       />
 
       <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest text-foreground/55">
