@@ -375,7 +375,7 @@ function Program() {
     <section id="program" className="border-t border-foreground/10">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-20 lg:px-12">
         <SectionLabel num="05" text="Два вебинара" />
-        <div className="mt-12 grid items-stretch gap-12 sm:mt-14 lg:grid-cols-2 lg:gap-10">
+        <div className="mt-12 grid items-stretch gap-12 sm:mt-14 md:grid-cols-2 md:gap-10">
           <ProgramCard
             badge={nailsBadge}
             badgeAlt="Pixel-art маникюр — превосходство"
