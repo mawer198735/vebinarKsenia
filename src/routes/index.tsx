@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   Carousel,
   CarouselContent,
@@ -8,6 +8,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Menu, X, Send, Instagram } from "lucide-react";
+import { CodeRain } from "@/components/code-rain";
 import nailsBadge from "@/assets/badge-nails.png";
 import crownBadge from "@/assets/badge-crown.png";
 import authorKsenia from "@/assets/author-ksenia.png";
