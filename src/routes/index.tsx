@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   Carousel,
   CarouselContent,
@@ -8,6 +8,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Menu, X, Send, Instagram } from "lucide-react";
+import { CodeRain } from "@/components/code-rain";
 import nailsBadge from "@/assets/badge-nails.png";
 import crownBadge from "@/assets/badge-crown.png";
 import authorKsenia from "@/assets/author-ksenia.png";
@@ -103,12 +104,15 @@ function SectionLabel({ num, text }: { num: string; text: string }) {
 }
 
 function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
   return (
     <section
       id="top"
-      className="bg-dots relative flex min-h-[calc(100svh-3.5rem)] items-center overflow-hidden"
+      ref={sectionRef}
+      className="relative flex min-h-[calc(100svh-3.5rem)] items-center overflow-hidden bg-cream"
     >
-      <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-8 sm:py-14 lg:px-12">
+      <CodeRain containerRef={sectionRef} />
+      <div className="relative mx-auto w-full max-w-7xl px-4 py-10 sm:px-8 sm:py-14 lg:px-12">
         <span className="inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-cream px-3 py-1 font-mono text-[11px] uppercase tracking-wider">
           <span className="bg-gradient-brand h-1.5 w-1.5 animate-pulse rounded-full" />
           Живые вебинары · 5 и 6 июня
@@ -143,6 +147,32 @@ function Hero() {
       </div>
     </section>
   );
+}
+
+// scroll-driven progress hook (0..1 while element is in viewport)
+function useScrollProgress(ref: React.RefObject<HTMLElement | null>) {
+  const [p, setP] = useState(0);
+  useEffect(() => {
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const el = ref.current;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const prog = 1 - (r.top + r.height / 2) / vh;
+        setP(Math.max(0, Math.min(1, prog)));
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [ref]);
+  return p;
 }
 
 function Audience() {
@@ -203,12 +233,27 @@ function BeforeAfter() {
     "90% задач которые раньше отдавала — закрываешь сама",
     "Коллеги удивляются — ты это сама сделала?",
   ];
+  const sectionRef = useRef<HTMLElement>(null);
+  const p = useScrollProgress(sectionRef);
   return (
-    <section className="bg-dots border-t border-foreground/10">
+    <section ref={sectionRef} className="relative border-t border-foreground/10 overflow-hidden">
+      {/* subtle scroll-driven gradient bar between cards */}
+      <div
+        aria-hidden
+        className="bg-gradient-brand pointer-events-none absolute left-1/2 top-1/2 hidden h-1 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70 md:block"
+        style={{ width: `${20 + p * 60}%`, transition: "width 0.1s linear" }}
+      />
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-20 lg:px-12">
         <SectionLabel num="04" text="От «нужен разработчик» к «сделала сама»" />
         <div className="mt-10 grid gap-5 md:grid-cols-2 md:gap-6">
-          <div className="bg-cream rounded-3xl p-6 ring-1 ring-foreground/10 sm:p-8">
+          <div
+            className="bg-cream rounded-3xl p-6 ring-1 ring-foreground/10 sm:p-8"
+            style={{
+              transform: `translateY(${(1 - p) * 24}px)`,
+              opacity: 0.5 + p * 0.5,
+              transition: "transform 0.2s linear, opacity 0.2s linear",
+            }}
+          >
             <div className="font-mono text-[11px] uppercase tracking-widest text-foreground/55">
               // сейчас
             </div>
@@ -216,23 +261,34 @@ function BeforeAfter() {
               {before.map((t) => (
                 <li
                   key={t}
-                  className="flex gap-3 text-[15px] leading-snug text-foreground/80 sm:text-base"
+                  className="flex items-start gap-3 text-[15px] leading-snug text-foreground/80 sm:text-base"
                 >
-                  <span className="text-xl leading-none">🙅‍♀️</span>
-                  {t}
+                  <span className="term-chip term-chip--err mt-0.5">
+                    <span aria-hidden>✗</span> error
+                  </span>
+                  <span>{t}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="bg-gradient-brand rounded-3xl p-6 text-white sm:p-8">
+          <div
+            className="bg-gradient-brand rounded-3xl p-6 text-white sm:p-8"
+            style={{
+              transform: `translateY(${(1 - p) * -24}px)`,
+              opacity: 0.5 + p * 0.5,
+              transition: "transform 0.2s linear, opacity 0.2s linear",
+            }}
+          >
             <div className="font-mono text-[11px] uppercase tracking-widest text-white/80">
               // после
             </div>
             <ul className="mt-5 space-y-4 sm:mt-6 sm:space-y-5">
               {after.map((t) => (
-                <li key={t} className="flex gap-3 text-[15px] leading-snug sm:text-base">
-                  <span className="text-xl leading-none">👑</span>
-                  {t}
+                <li key={t} className="flex items-start gap-3 text-[15px] leading-snug sm:text-base">
+                  <span className="term-chip term-chip--ok-dark mt-0.5">
+                    <span aria-hidden>✓</span> ok
+                  </span>
+                  <span>{t}</span>
                 </li>
               ))}
             </ul>
@@ -264,15 +320,21 @@ function ProgramCard({
   items: ProgramItem[];
   bonus: React.ReactNode;
 }) {
+  const cardRef = useRef<HTMLElement>(null);
+  const p = useScrollProgress(cardRef);
   return (
-    <article className="bg-cream relative flex h-full flex-col rounded-3xl p-6 ring-1 ring-foreground/10 sm:p-10">
+    <article ref={cardRef} className="bg-cream relative flex h-full flex-col rounded-3xl p-6 ring-1 ring-foreground/10 sm:p-10">
       <img
         src={badge}
         alt={badgeAlt}
         loading="lazy"
         width={512}
         height={512}
-        className="pointer-events-none absolute -top-12 -right-6 h-32 w-32 rotate-6 object-contain drop-shadow-xl sm:-top-16 sm:-right-10 sm:h-44 sm:w-44"
+        className="pointer-events-none absolute -top-12 -right-6 h-32 w-32 object-contain drop-shadow-xl sm:-top-16 sm:-right-10 sm:h-44 sm:w-44"
+        style={{
+          transform: `rotate(${-10 + p * 25}deg) translateY(${(0.5 - p) * 20}px)`,
+          transition: "transform 0.15s linear",
+        }}
       />
 
       <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest text-foreground/55">
