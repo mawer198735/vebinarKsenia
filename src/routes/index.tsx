@@ -233,27 +233,12 @@ function BeforeAfter() {
     "90% задач которые раньше отдавала — закрываешь сама",
     "Коллеги удивляются — ты это сама сделала?",
   ];
-  const sectionRef = useRef<HTMLElement>(null);
-  const p = useScrollProgress(sectionRef);
   return (
-    <section ref={sectionRef} className="relative border-t border-foreground/10 overflow-hidden">
-      {/* subtle scroll-driven gradient bar between cards */}
-      <div
-        aria-hidden
-        className="bg-gradient-brand pointer-events-none absolute left-1/2 top-1/2 hidden h-1 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70 md:block"
-        style={{ width: `${20 + p * 60}%`, transition: "width 0.1s linear" }}
-      />
+    <section className="relative border-t border-foreground/10 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-20 lg:px-12">
         <SectionLabel num="04" text="От «нужен разработчик» к «сделала сама»" />
         <div className="mt-10 grid gap-5 md:grid-cols-2 md:gap-6">
-          <div
-            className="bg-cream rounded-3xl p-6 ring-1 ring-foreground/10 sm:p-8"
-            style={{
-              transform: `translateY(${(1 - p) * 24}px)`,
-              opacity: 0.5 + p * 0.5,
-              transition: "transform 0.2s linear, opacity 0.2s linear",
-            }}
-          >
+          <div className="bg-cream rounded-3xl p-6 ring-1 ring-foreground/10 sm:p-8">
             <div className="font-mono text-[11px] uppercase tracking-widest text-foreground/55">
               // сейчас
             </div>
@@ -271,14 +256,7 @@ function BeforeAfter() {
               ))}
             </ul>
           </div>
-          <div
-            className="bg-gradient-brand rounded-3xl p-6 text-white sm:p-8"
-            style={{
-              transform: `translateY(${(1 - p) * -24}px)`,
-              opacity: 0.5 + p * 0.5,
-              transition: "transform 0.2s linear, opacity 0.2s linear",
-            }}
-          >
+          <div className="bg-gradient-brand rounded-3xl p-6 text-white sm:p-8">
             <div className="font-mono text-[11px] uppercase tracking-widest text-white/80">
               // после
             </div>

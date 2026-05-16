@@ -127,8 +127,9 @@
     inset: 0;
     overflow: hidden;
     pointer-events: none;
-    mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+    mask-image: radial-gradient(ellipse at center, transparent 25%, black 90%);
+    -webkit-mask-image: radial-gradient(ellipse at center, transparent 25%, black 90%);
+    opacity: 0.45;
   }
   .code-rain__col {
     position: absolute;
@@ -137,15 +138,15 @@
     font-size: 12px;
     line-height: 1.35;
     white-space: pre;
-    color: oklch(0.18 0.02 280 / 0.35);
+    color: oklch(0.18 0.02 280 / 0.18);
     animation-name: code-fall;
     animation-timing-function: linear;
     animation-iteration-count: infinite;
     will-change: transform;
   }
   .code-rain__col span { display: block; }
-  .code-rain__col span.hot { color: var(--magenta); opacity: 0.7; }
-  .code-rain__col span.cool { color: var(--teal); opacity: 0.6; }
+  .code-rain__col span.hot { color: var(--magenta); opacity: 0.35; }
+  .code-rain__col span.cool { color: var(--teal); opacity: 0.35; }
 
   @keyframes code-fall {
     0%   { transform: translateY(0); }
