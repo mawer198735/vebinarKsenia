@@ -104,12 +104,15 @@ function SectionLabel({ num, text }: { num: string; text: string }) {
 }
 
 function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
   return (
     <section
       id="top"
-      className="bg-dots relative flex min-h-[calc(100svh-3.5rem)] items-center overflow-hidden"
+      ref={sectionRef}
+      className="relative flex min-h-[calc(100svh-3.5rem)] items-center overflow-hidden bg-cream"
     >
-      <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-8 sm:py-14 lg:px-12">
+      <CodeRain containerRef={sectionRef} />
+      <div className="relative mx-auto w-full max-w-7xl px-4 py-10 sm:px-8 sm:py-14 lg:px-12">
         <span className="inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-cream px-3 py-1 font-mono text-[11px] uppercase tracking-wider">
           <span className="bg-gradient-brand h-1.5 w-1.5 animate-pulse rounded-full" />
           Живые вебинары · 5 и 6 июня
@@ -144,6 +147,32 @@ function Hero() {
       </div>
     </section>
   );
+}
+
+// scroll-driven progress hook (0..1 while element is in viewport)
+function useScrollProgress(ref: React.RefObject<HTMLElement | null>) {
+  const [p, setP] = useState(0);
+  useEffect(() => {
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const el = ref.current;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const prog = 1 - (r.top + r.height / 2) / vh;
+        setP(Math.max(0, Math.min(1, prog)));
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [ref]);
+  return p;
 }
 
 function Audience() {
