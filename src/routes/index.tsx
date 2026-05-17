@@ -121,7 +121,8 @@ function Hero() {
         <h1 className="mt-6 font-serif text-[clamp(2.25rem,6.5vw,5.5rem)] leading-[1.04] tracking-tight">
           <span className="text-gradient-brand">Claude&nbsp;Code:</span>{" "}
           базовый&nbsp;минимум
-          <br />и роскошный&nbsp;максимум
+          <br />
+          <span className="whitespace-nowrap">&amp;&nbsp;роскошный&nbsp;максимум</span>
         </h1>
 
         <p className="mt-6 max-w-2xl text-base text-foreground/70 sm:text-lg md:text-xl">
@@ -194,7 +195,7 @@ function Audience() {
     },
     {
       n: "04",
-      t: "Это не для меня",
+      t: "Чувствуешь FOMO",
       d: "Снова откладываешь. Слишком сложно, нет времени, не для тебя — пока коллеги пилят проекты, ты наблюдаешь.",
     },
   ];
@@ -304,10 +305,8 @@ function ProgramCard({
   bonusLabel?: string;
   badgeClass?: string;
 }) {
-  const cardRef = useRef<HTMLElement>(null);
-  const p = useScrollProgress(cardRef);
   return (
-    <article ref={cardRef} className="bg-cream relative flex h-full flex-col rounded-3xl p-6 ring-1 ring-foreground/10 sm:p-10">
+    <article className="bg-cream relative flex h-full flex-col rounded-3xl p-6 ring-1 ring-foreground/10 sm:p-10">
       <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest text-foreground/55">
         <span className="bg-gradient-brand inline-flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold text-white">
           {num}
@@ -320,10 +319,6 @@ function ProgramCard({
 
       <div
         className={`pointer-events-none absolute top-12 right-4 h-24 w-24 sm:top-14 sm:right-6 sm:h-28 sm:w-28 ${badgeClass}`}
-        style={{
-          transform: `rotate(${-10 + p * 25}deg) translateY(${(0.5 - p) * 20}px)`,
-          transition: "transform 0.15s linear",
-        }}
       >
         <img
           src={badge}
@@ -331,7 +326,7 @@ function ProgramCard({
           loading="lazy"
           width={512}
           height={512}
-          className="w-full h-full object-contain drop-shadow-xl badge-shimmer"
+          className="w-full h-full object-contain drop-shadow-xl"
         />
       </div>
 
@@ -356,7 +351,7 @@ function ProgramCard({
       </div>
 
       <div className="mt-auto pt-6">
-        <div className="bg-mint-soft rounded-2xl p-4 text-sm leading-relaxed ring-1 ring-foreground/10">
+        <div className="bg-pink-soft rounded-2xl p-4 text-sm leading-relaxed ring-1 ring-foreground/10">
           {bonusIcon} <span className="font-semibold">{bonusLabel}:</span> {bonus}
         </div>
       </div>
@@ -428,7 +423,7 @@ function Pricing() {
             Вебинар 1
           </div>
           <div className="mt-3 font-serif text-5xl leading-none sm:text-6xl">€50</div>
-          <div className="mt-3 text-base text-foreground/80">«Базовый минимум»</div>
+          <div className="mt-3 text-base text-foreground/80">«Базовый<br />минимум»</div>
           <div className="mt-1 font-mono text-[11px] text-foreground/55">5 июня</div>
         </div>
         <div className="bg-gradient-brand relative flex flex-col items-center rounded-3xl p-6 text-center text-white ring-1 ring-foreground/10 sm:p-8">
@@ -447,7 +442,7 @@ function Pricing() {
             Вебинар 2
           </div>
           <div className="mt-3 font-serif text-5xl leading-none sm:text-6xl">€50</div>
-          <div className="mt-3 text-base text-foreground/80">«Роскошный максимум»</div>
+          <div className="mt-3 text-base text-foreground/80">«Роскошный<br />максимум»</div>
           <div className="mt-1 font-mono text-[11px] text-foreground/55">6 июня</div>
         </div>
       </div>
