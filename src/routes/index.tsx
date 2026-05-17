@@ -423,7 +423,7 @@ function Pricing() {
             Вебинар 1
           </div>
           <div className="mt-3 font-serif text-5xl leading-none sm:text-6xl">€50</div>
-          <div className="mt-3 text-base text-foreground/80">«Базовый минимум»</div>
+          <div className="mt-3 text-base text-foreground/80">«Базовый<br />минимум»</div>
           <div className="mt-1 font-mono text-[11px] text-foreground/55">5 июня</div>
         </div>
         <div className="bg-gradient-brand relative flex flex-col items-center rounded-3xl p-6 text-center text-white ring-1 ring-foreground/10 sm:p-8">
