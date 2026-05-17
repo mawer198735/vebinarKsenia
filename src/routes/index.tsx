@@ -121,7 +121,8 @@ function Hero() {
         <h1 className="mt-6 font-serif text-[clamp(2.25rem,6.5vw,5.5rem)] leading-[1.04] tracking-tight">
           <span className="text-gradient-brand">Claude&nbsp;Code:</span>{" "}
           базовый&nbsp;минимум
-          <br />и роскошный&nbsp;максимум
+          <br />
+          <span className="whitespace-nowrap">&amp;&nbsp;роскошный&nbsp;максимум</span>
         </h1>
 
         <p className="mt-6 max-w-2xl text-base text-foreground/70 sm:text-lg md:text-xl">
