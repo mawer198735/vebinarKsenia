@@ -9,8 +9,8 @@ import {
 } from "@/components/ui/carousel";
 import { Menu, X, Send, Instagram } from "lucide-react";
 import { CodeRain } from "@/components/code-rain";
-import nailsBadge from "@/assets/badge-nails.png";
-import crownBadge from "@/assets/badge-crown.png";
+import nailsBadge from "@/assets/badge-nails.svg";
+import crownBadge from "@/assets/badge-crown.svg";
 import authorKsenia from "@/assets/author-ksenia.png";
 import reviewDiana from "@/assets/review-diana.jpg";
 import reviewNatalya from "@/assets/review-natalya.jpg";
@@ -35,7 +35,7 @@ function Header() {
   const [open, setOpen] = useState(false);
   return (
     <header className="bg-gradient-brand sticky top-0 z-50 text-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-8 lg:px-12">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-10 lg:px-16">
         <a href="#top" className="font-serif text-base font-semibold tracking-tight sm:text-lg">
           girlsvibecode
         </a>
@@ -112,16 +112,16 @@ function Hero() {
       className="relative flex min-h-[calc(100svh-3.5rem)] items-center overflow-hidden bg-cream"
     >
       <CodeRain containerRef={sectionRef} />
-      <div className="relative mx-auto w-full max-w-7xl px-4 py-10 sm:px-8 sm:py-14 lg:px-12">
+      <div className="relative mx-auto w-full max-w-7xl px-5 py-10 sm:px-10 sm:py-14 lg:px-16">
         <span className="inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-cream px-3 py-1 font-mono text-[11px] uppercase tracking-wider">
           <span className="bg-gradient-brand h-1.5 w-1.5 animate-pulse rounded-full" />
           Живые вебинары · 5 и 6 июня
         </span>
 
         <h1 className="mt-6 font-serif text-[clamp(2.25rem,6.5vw,5.5rem)] leading-[1.04] tracking-tight">
-          Claude Code:{" "}
-          <span className="text-gradient-brand">базовый&nbsp;минимум</span>
-          <br />и <em className="not-italic">роскошный&nbsp;максимум</em>
+          <span className="text-gradient-brand">Claude&nbsp;Code:</span>{" "}
+          базовый&nbsp;минимум
+          <br />и роскошный&nbsp;максимум
         </h1>
 
         <p className="mt-6 max-w-2xl text-base text-foreground/70 sm:text-lg md:text-xl">
@@ -199,8 +199,8 @@ function Audience() {
     },
   ];
   return (
-    <section id="audience" className="border-t border-foreground/10">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-20 lg:px-12">
+    <section id="audience" className="bg-white border-t border-foreground/10">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-10 sm:py-20 lg:px-16">
         <SectionLabel num="03" text="Для кого" />
         <div className="mt-10 grid gap-x-12 gap-y-8 sm:gap-x-16 sm:gap-y-10 md:grid-cols-2">
           {items.map((it) => (
@@ -234,8 +234,8 @@ function BeforeAfter() {
     "Коллеги удивляются — ты это сама сделала?",
   ];
   return (
-    <section className="relative border-t border-foreground/10 overflow-hidden">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-20 lg:px-12">
+    <section className="bg-cream relative border-t border-foreground/10 overflow-hidden">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-10 sm:py-20 lg:px-16">
         <SectionLabel num="04" text="От «нужен разработчик» к «сделала сама»" />
         <div className="mt-10 grid gap-5 md:grid-cols-2 md:gap-6">
           <div className="bg-cream rounded-3xl p-6 ring-1 ring-foreground/10 sm:p-8">
@@ -290,6 +290,7 @@ function ProgramCard({
   bonus,
   bonusIcon = "🎁",
   bonusLabel = "Бонус",
+  badgeClass = "",
 }: {
   badge: string;
   badgeAlt: string;
@@ -301,32 +302,38 @@ function ProgramCard({
   bonus: React.ReactNode;
   bonusIcon?: string;
   bonusLabel?: string;
+  badgeClass?: string;
 }) {
   const cardRef = useRef<HTMLElement>(null);
   const p = useScrollProgress(cardRef);
   return (
     <article ref={cardRef} className="bg-cream relative flex h-full flex-col rounded-3xl p-6 ring-1 ring-foreground/10 sm:p-10">
-      <img
-        src={badge}
-        alt={badgeAlt}
-        loading="lazy"
-        width={512}
-        height={512}
-        className="pointer-events-none absolute -top-12 -right-6 h-32 w-32 object-contain drop-shadow-xl sm:-top-16 sm:-right-10 sm:h-44 sm:w-44"
-        style={{
-          transform: `rotate(${-10 + p * 25}deg) translateY(${(0.5 - p) * 20}px)`,
-          transition: "transform 0.15s linear",
-        }}
-      />
-
       <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest text-foreground/55">
         <span className="bg-gradient-brand inline-flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold text-white">
           {num}
         </span>
         <span>Вебинар {num}</span>
         <span className="h-px flex-1 bg-foreground/15" />
+        <span className="text-gradient-brand tracking-wider">Claude Code</span>
       </div>
       <div className="mt-2 font-mono text-[11px] text-foreground/55">{date}</div>
+
+      <div
+        className={`pointer-events-none absolute top-12 right-4 h-24 w-24 sm:top-14 sm:right-6 sm:h-28 sm:w-28 ${badgeClass}`}
+        style={{
+          transform: `rotate(${-10 + p * 25}deg) translateY(${(0.5 - p) * 20}px)`,
+          transition: "transform 0.15s linear",
+        }}
+      >
+      <img
+        src={badge}
+        alt={badgeAlt}
+        loading="lazy"
+        width={512}
+        height={512}
+        className="w-full h-full object-contain drop-shadow-xl"
+      />
+      </div>
 
       <h3 className="mt-5 font-serif text-2xl leading-tight sm:mt-6 sm:text-4xl">{title}</h3>
 
@@ -367,17 +374,17 @@ function Program() {
     { n: "06", t: "Демо: как собрать Skills" },
   ];
   const w2: ProgramItem[] = [
-    { n: "01", t: "Как организовать процесс от генерации идей до деплоя понятным языком" },
+    { n: "01", t: "Как организовать процесс от генерации идей до деплоя — понятным языком" },
     { n: "02", t: "Обсуждение нюансов процесса разработки и безопасности — чтобы не сломать проект и не потерять данные" },
     { n: "03", t: "Как использовать продвинутые команды Claude Code и Skills для разработки" },
     { n: "04", t: "Подход к AI-разработке — повторяемая система, а не «как повезёт»" },
-    { n: "05", t: "Как ставить задачи AI и получать качественный результат — пошаговый подход где вы понимаете что происходит и почему" },
+    { n: "05", t: "Как ставить задачи AI и получать качественный результат — пошаговый подход" },
     { n: "06", t: "Как доводить проекты до уровня который не стыдно показать" },
   ];
 
   return (
-    <section id="program" className="border-t border-foreground/10">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-20 lg:px-12">
+    <section id="program" className="bg-white border-t border-foreground/10">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-10 sm:py-20 lg:px-16">
         <SectionLabel num="05" text="Два вебинара" />
         <div className="mt-12 grid items-stretch gap-12 sm:mt-14 md:grid-cols-2 md:gap-10">
           <ProgramCard
@@ -390,6 +397,7 @@ function Program() {
             items={w1}
             bonus="Skills, MCP, Cursor, Claude Code, Obsidian"
             bonusIcon="🛠️"
+            badgeClass="badge-nails"
             bonusLabel="Инструменты"
           />
           <ProgramCard
@@ -401,6 +409,7 @@ function Program() {
             intro="Как нетехническому специалисту вайбкодить работающие проекты, которые не выглядят собранными «на коленке» и потенциально можно масштабировать"
             items={w2}
             bonus="список 100 идей что можно создать с Claude Code"
+            badgeClass="badge-crown"
           />
         </div>
 
@@ -470,8 +479,8 @@ function Author() {
     "Codex",
   ];
   return (
-    <section id="author" className="bg-dots border-t border-foreground/10">
-      <div className="mx-auto max-w-5xl px-4 py-16 sm:px-8 sm:py-20 lg:px-12">
+    <section id="author" className="bg-cream border-t border-foreground/10">
+      <div className="mx-auto max-w-5xl px-5 py-16 sm:px-10 sm:py-20 lg:px-16">
         <SectionLabel num="07" text="Автор" />
 
         {/* Quote first */}
@@ -633,16 +642,17 @@ function ReviewCard({ r }: { r: Review }) {
           <div className="text-[15px] font-semibold leading-tight">
             {r.name}
             <span className="font-normal text-foreground/70">, {r.role}</span>
+            {" "}
+            <a
+              href={r.url}
+              target="_blank"
+              rel="noreferrer"
+              className="font-mono text-[12px] font-normal hover:underline"
+              style={{ color: "var(--magenta)" }}
+            >
+              {r.handle} ↗
+            </a>
           </div>
-          <a
-            href={r.url}
-            target="_blank"
-            rel="noreferrer"
-            className="text-magenta mt-1 inline-block font-mono text-[12px] hover:underline"
-            style={{ color: "var(--magenta)" }}
-          >
-            {r.handle} ↗
-          </a>
         </div>
       </div>
       <p className="mt-5 text-[15px] leading-relaxed text-foreground/85">{r.text}</p>
@@ -652,8 +662,8 @@ function ReviewCard({ r }: { r: Review }) {
 
 function Reviews() {
   return (
-    <section id="reviews" className="border-t border-foreground/10">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-20 lg:px-12">
+    <section id="reviews" className="bg-white border-t border-foreground/10">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-10 sm:py-20 lg:px-16">
         <h2 className="text-gradient-brand font-serif text-4xl font-bold leading-tight sm:text-5xl">
           Отзывы участниц
         </h2>
@@ -732,7 +742,7 @@ function FAQ() {
 function Final() {
   return (
     <section id="guide" className="bg-dots border-t border-foreground/10">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-20 lg:px-12">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-10 sm:py-20 lg:px-16">
         <div className="grid gap-6 md:grid-cols-2">
           <div className="bg-gradient-brand flex flex-col justify-between rounded-3xl p-6 text-white sm:p-8">
             <div>
