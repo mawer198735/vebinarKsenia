@@ -330,7 +330,11 @@ function ProgramCard({
         />
       </div>
 
-      <h3 className="mt-5 font-serif text-2xl leading-tight sm:mt-6 sm:text-4xl">{title}</h3>
+      <h3 className="mt-5 max-w-[60%] font-serif text-3xl leading-tight sm:mt-6 sm:max-w-none sm:text-4xl">
+        {title.split(" ").map((w, i) => (
+          <span key={i} className="block">{w}</span>
+        ))}
+      </h3>
 
       <div className="border-magenta mt-5 border-l-4 pl-4 text-[15px] leading-relaxed text-foreground/80 sm:text-base">
         {intro}
