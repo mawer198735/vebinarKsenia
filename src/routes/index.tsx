@@ -305,10 +305,8 @@ function ProgramCard({
   bonusLabel?: string;
   badgeClass?: string;
 }) {
-  const cardRef = useRef<HTMLElement>(null);
-  const p = useScrollProgress(cardRef);
   return (
-    <article ref={cardRef} className="bg-cream relative flex h-full flex-col rounded-3xl p-6 ring-1 ring-foreground/10 sm:p-10">
+    <article className="bg-cream relative flex h-full flex-col rounded-3xl p-6 ring-1 ring-foreground/10 sm:p-10">
       <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest text-foreground/55">
         <span className="bg-gradient-brand inline-flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold text-white">
           {num}
@@ -321,10 +319,6 @@ function ProgramCard({
 
       <div
         className={`pointer-events-none absolute top-12 right-4 h-24 w-24 sm:top-14 sm:right-6 sm:h-28 sm:w-28 ${badgeClass}`}
-        style={{
-          transform: `rotate(${-10 + p * 25}deg) translateY(${(0.5 - p) * 20}px)`,
-          transition: "transform 0.15s linear",
-        }}
       >
         <img
           src={badge}
@@ -332,7 +326,7 @@ function ProgramCard({
           loading="lazy"
           width={512}
           height={512}
-          className="w-full h-full object-contain drop-shadow-xl badge-shimmer"
+          className="w-full h-full object-contain drop-shadow-xl"
         />
       </div>
 
