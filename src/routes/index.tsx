@@ -351,7 +351,7 @@ function ProgramCard({
       </div>
 
       <div className="mt-auto pt-6">
-        <div className="bg-mint-soft rounded-2xl p-4 text-sm leading-relaxed ring-1 ring-foreground/10">
+        <div className="bg-pink-soft rounded-2xl p-4 text-sm leading-relaxed ring-1 ring-foreground/10">
           {bonusIcon} <span className="font-semibold">{bonusLabel}:</span> {bonus}
         </div>
       </div>
