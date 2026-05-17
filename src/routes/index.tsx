@@ -320,19 +320,74 @@ function ProgramCard({
 
       <div
         className={`pointer-events-none absolute top-12 right-4 h-24 w-24 sm:top-14 sm:right-6 sm:h-28 sm:w-28 ${badgeClass}`}
-        style={{
-          transform: `rotate(${-10 + p * 25}deg) translateY(${(0.5 - p) * 20}px)`,
-          transition: "transform 0.15s linear",
-        }}
       >
-      <img
-        src={badge}
-        alt={badgeAlt}
-        loading="lazy"
-        width={512}
-        height={512}
-        className="w-full h-full object-contain drop-shadow-xl"
-      />
+        <div
+          className="relative w-full h-full"
+          style={
+            badgeClass === "badge-crown"
+              ? {
+                  transform: `rotate(${Math.sin(p * Math.PI * 3) * 4}deg)`,
+                  transformOrigin: "50% 85%",
+                  transition: "transform 0.2s ease-out",
+                }
+              : undefined
+          }
+        >
+          <img
+            src={badge}
+            alt={badgeAlt}
+            loading="lazy"
+            width={512}
+            height={512}
+            className="w-full h-full object-contain drop-shadow-xl"
+          />
+
+          {/* Nails: brush sweeps across, painting sparkles appear */}
+          {badgeClass === "badge-nails" && (
+            <>
+              <div
+                className="absolute text-2xl sm:text-3xl"
+                style={{
+                  left: `${10 + p * 70}%`,
+                  top: `${22 - Math.sin(p * Math.PI * 4) * 4}%`,
+                  transform: `rotate(${-20 + p * 30}deg)`,
+                  transition: "left 0.2s linear, top 0.2s linear, transform 0.2s linear",
+                  filter: "drop-shadow(0 2px 3px rgba(0,0,0,0.25))",
+                }}
+                aria-hidden
+              >
+                🖌️
+              </div>
+              <div
+                className="absolute text-xs"
+                style={{
+                  left: `${15 + p * 60}%`,
+                  top: "55%",
+                  opacity: p > 0.15 ? 0.9 : 0,
+                  transition: "opacity 0.3s, left 0.2s linear",
+                }}
+                aria-hidden
+              >
+                ✨
+              </div>
+            </>
+          )}
+
+          {/* Crown girl: tiny critical brow-raise sparkle that pulses with scroll */}
+          {badgeClass === "badge-crown" && (
+            <div
+              className="absolute -top-1 right-2 text-sm"
+              style={{
+                opacity: 0.4 + Math.abs(Math.sin(p * Math.PI * 3)) * 0.6,
+                transform: `translateY(${-Math.abs(Math.sin(p * Math.PI * 3)) * 4}px)`,
+                transition: "transform 0.2s ease-out, opacity 0.2s",
+              }}
+              aria-hidden
+            >
+              ✨
+            </div>
+          )}
+        </div>
       </div>
 
       <h3 className="mt-5 font-serif text-2xl leading-tight sm:mt-6 sm:text-4xl">{title}</h3>
