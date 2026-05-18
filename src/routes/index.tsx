@@ -195,7 +195,7 @@ function Audience() {
     },
     {
       n: "04",
-      t: "Чувствуешь FOMO",
+      t: "Боишься что поздно",
       d: "Снова откладываешь. Слишком сложно, нет времени, не для тебя — пока коллеги пилят проекты, ты наблюдаешь.",
     },
   ];
@@ -208,7 +208,7 @@ function Audience() {
             <div key={it.n} className="flex gap-4 sm:gap-5">
               <div className="text-gradient-brand shrink-0 font-mono text-2xl font-bold">{it.n}</div>
               <div>
-                <h3 className="font-sans text-xl font-semibold leading-tight sm:text-2xl">{it.t}</h3>
+                <h3 className="font-serif text-xl leading-tight sm:text-2xl">{it.t}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-foreground/70 sm:text-base">
                   {it.d}
                 </p>
@@ -351,7 +351,7 @@ function ProgramCard({
       </div>
 
       <div className="mt-auto pt-6">
-        <div className="bg-pink-soft rounded-2xl p-4 text-sm leading-relaxed ring-1 ring-foreground/10">
+        <div className="bg-mint-soft rounded-2xl p-4 text-sm leading-relaxed ring-1 ring-foreground/10">
           {bonusIcon} <span className="font-semibold">{bonusLabel}:</span> {bonus}
         </div>
       </div>
@@ -417,46 +417,41 @@ function Program() {
 function Pricing() {
   return (
     <div id="pricing">
-      <div className="mt-14 grid gap-5 sm:mt-16 md:grid-cols-3">
-        <div className="bg-cream relative flex flex-col items-center rounded-3xl p-6 text-center ring-1 ring-foreground/10 sm:p-8">
-          <div className="font-mono text-[11px] uppercase tracking-widest text-foreground/55">
-            Вебинар 1
-          </div>
+      {/* Заголовок */}
+      <div className="mt-14 text-center sm:mt-16">
+        <h3 className="font-serif text-2xl sm:text-3xl">Выбери свой формат</h3>
+        <p className="mt-2 text-sm text-foreground/60">Один вебинар — €50. Оба сразу — €90, экономия €10.</p>
+      </div>
+
+      <div className="mt-6 grid gap-5 md:grid-cols-3">
+        <div className="bg-cream relative flex flex-col items-center rounded-3xl p-6 text-center ring-1 ring-foreground/10 sm:p-8 order-2 md:order-1">
+          <div className="font-mono text-[11px] uppercase tracking-widest text-foreground/55">Вебинар 1</div>
           <div className="mt-3 font-serif text-5xl leading-none sm:text-6xl">€50</div>
-          <div className="mt-3 text-base text-foreground/80">«Базовый<br />минимум»</div>
+          <div className="mt-3 text-base text-foreground/80">«Базовый минимум»</div>
           <div className="mt-1 font-mono text-[11px] text-foreground/55">5 июня</div>
+          <a href="#" className="mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5">Записаться →</a>
         </div>
-        <div className="bg-gradient-brand relative flex flex-col items-center rounded-3xl p-6 text-center text-white ring-1 ring-foreground/10 sm:p-8">
+        <div className="bg-gradient-brand relative flex flex-col items-center rounded-3xl p-6 text-center text-white ring-1 ring-foreground/10 sm:p-8 order-1 md:order-2">
           <span className="bg-foreground text-cream absolute -top-3 rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-widest">
             Самый частый выбор
           </span>
-          <div className="font-mono text-[11px] uppercase tracking-widest text-white/80">
-            Оба вебинара
-          </div>
+          <div className="font-mono text-[11px] uppercase tracking-widest text-white/80">Оба вебинара</div>
           <div className="mt-3 font-serif text-5xl leading-none sm:text-6xl">€90</div>
           <div className="mt-3 text-base text-white/90">5 и 6 июня</div>
-          <div className="mt-1 font-mono text-[11px] text-white/70">самый частый выбор</div>
+          <div className="mt-1 font-mono text-[11px] text-white/70">экономия €10</div>
+          <a href="#" className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-foreground transition hover:-translate-y-0.5">Записаться →</a>
         </div>
-        <div className="bg-cream relative flex flex-col items-center rounded-3xl p-6 text-center ring-1 ring-foreground/10 sm:p-8">
-          <div className="font-mono text-[11px] uppercase tracking-widest text-foreground/55">
-            Вебинар 2
-          </div>
+        <div className="bg-cream relative flex flex-col items-center rounded-3xl p-6 text-center ring-1 ring-foreground/10 sm:p-8 order-3 md:order-3">
+          <div className="font-mono text-[11px] uppercase tracking-widest text-foreground/55">Вебинар 2</div>
           <div className="mt-3 font-serif text-5xl leading-none sm:text-6xl">€50</div>
-          <div className="mt-3 text-base text-foreground/80">«Роскошный<br />максимум»</div>
+          <div className="mt-3 text-base text-foreground/80">«Роскошный максимум»</div>
           <div className="mt-1 font-mono text-[11px] text-foreground/55">6 июня</div>
+          <a href="#" className="mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5">Записаться →</a>
         </div>
       </div>
       <p className="mt-6 text-center font-mono text-[11px] uppercase tracking-widest text-foreground/55">
         Записи доступны в течение 1 месяца после вебинара
       </p>
-      <div className="mt-8 flex justify-center">
-        <button
-          type="button"
-          className="bg-gradient-brand inline-flex items-center gap-2 rounded-full px-7 py-4 text-sm font-semibold text-white shadow-[0_10px_28px_-10px_oklch(0.66_0.25_350_/_55%)] transition hover:-translate-y-0.5"
-        >
-          Записаться →
-        </button>
-      </div>
     </div>
   );
 }
@@ -691,7 +686,7 @@ function FAQ() {
   const items: { q: string; a: ReactNode }[] = [
     {
       q: "Можно купить только один вебинар? Что выбрать первым?",
-      a: "Да, можно. Если только начинаешь — берите «базовый минимум». Если уже что-то пробовала — «роскошный максимум». Если сомневаешься брать ли оба — второй потом можно докупить.",
+      a: "Да, можно. Если только начинаешь — бери «базовый минимум». Если уже что-то пробовала — «роскошный максимум». Если сомневаешься брать ли оба — второй потом можно докупить.",
     },
     {
       q: "Нужны ли технические знания для участия?",
@@ -707,7 +702,7 @@ function FAQ() {
     },
     {
       q: "Можно ли купить запись после вебинара?",
-      a: "Да, если вы купили один вебинар, а решение про второй приняли позже. Если вы не купили ни один вебинар — купить запись после будет нельзя.",
+      a: "Да, если ты купила один вебинар, а решение про второй приняла позже. Если ты не купила ни один вебинар — купить запись после будет нельзя.",
     },
   ];
   return (
@@ -747,7 +742,7 @@ function Final() {
                 <span>Финал</span>
               </div>
               <h3 className="mt-5 font-serif text-2xl leading-tight sm:text-4xl">
-                Два вечера, после которых вы понимаете AI-разработку
+                Два вечера, после которых ты понимаешь AI-разработку
               </h3>
               <p className="mt-4 text-[15px] leading-relaxed text-white/85 sm:text-base">
                 5 и 6 июня. Живые эфиры с Q&A. €50 за один вебинар,
@@ -772,7 +767,7 @@ function Final() {
                 Гайд: связка Obsidian + Claude Code + Cursor
               </h3>
               <p className="mt-4 text-[15px] leading-relaxed text-foreground/75 sm:text-base">
-                Если ещё не готовы платить — заберите бесплатный PDF. Базовая
+                Если ещё не готова платить — забери бесплатный PDF. Базовая
                 настройка, которая экономит первые недели мучений.
               </p>
             </div>
