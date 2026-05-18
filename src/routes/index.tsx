@@ -120,7 +120,7 @@ function Hero() {
 
         <h1 className="mt-6 font-serif text-[clamp(2.25rem,6.5vw,5.5rem)] leading-[1.04] tracking-tight">
           <span className="text-gradient-brand">Claude&nbsp;Code:</span>{" "}
-          <span className="whitespace-nowrap">базовый&nbsp;минимум &amp;</span>
+          <span className="whitespace-nowrap">базовый&nbsp;минимум и</span>
           <br />
           роскошный&nbsp;максимум
         </h1>
@@ -487,12 +487,12 @@ function Author() {
               <div className="bg-gradient-brand absolute -inset-2 -z-10 rounded-full opacity-50 blur-xl" />
               <img
                 src={authorKsenia}
-                alt="Ксения Ткачёва"
+                alt="Ксения Ткачева"
                 className="ring-cream h-32 w-32 rounded-full object-cover shadow-xl ring-4 sm:h-36 sm:w-36"
               />
             </div>
             <div>
-              <h3 className="font-serif text-3xl leading-tight sm:text-4xl">Ксения Ткачёва</h3>
+              <h3 className="font-serif text-3xl leading-tight sm:text-4xl">Ксения Ткачева</h3>
               <div className="mt-4 flex flex-wrap gap-2 font-mono text-[11px]">
                 {tags.map((t) => (
                   <span
@@ -830,7 +830,7 @@ function Footer() {
           · 2026
         </div>
         <div className="font-mono text-[11px] text-foreground/40">
-          Ткачёва Ксения Андреевна · ИНН: 710306307041
+          Ткачева Ксения Андреевна · ИНН: 710306307041
         </div>
       </div>
     </footer>
