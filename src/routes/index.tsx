@@ -9,8 +9,8 @@ import {
 } from "@/components/ui/carousel";
 import { Menu, X, Send, Instagram } from "lucide-react";
 import { CodeRain } from "@/components/code-rain";
-import nailsBadge from "@/assets/badge-nails.svg";
-import crownBadge from "@/assets/badge-crown.svg";
+import nailsBadge from "@/assets/badge-nails-new.png";
+import crownBadge from "@/assets/badge-crown-new.png";
 import authorKsenia from "@/assets/author-ksenia.png";
 import reviewDiana from "@/assets/review-diana.jpg";
 import reviewNatalya from "@/assets/review-natalya.jpg";
