@@ -830,7 +830,7 @@ function Footer() {
           · 2026
         </div>
         <div className="font-mono text-[11px] text-foreground/40">
-          Ткачева Ксения Андреевна · ИНН: 710306307041
+          Ткачёва Ксения Андреевна · ИНН: 710306307041
         </div>
       </div>
     </footer>
