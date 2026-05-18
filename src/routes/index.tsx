@@ -120,9 +120,9 @@ function Hero() {
 
         <h1 className="mt-6 font-serif text-[clamp(2.25rem,6.5vw,5.5rem)] leading-[1.04] tracking-tight">
           <span className="text-gradient-brand">Claude&nbsp;Code:</span>{" "}
-          базовый&nbsp;минимум
+          <span className="whitespace-nowrap">базовый&nbsp;минимум &amp;</span>
           <br />
-          <span className="whitespace-nowrap">&amp;&nbsp;роскошный&nbsp;максимум</span>
+          роскошный&nbsp;максимум
         </h1>
 
         <p className="mt-6 max-w-2xl text-base text-foreground/70 sm:text-lg md:text-xl">
@@ -208,7 +208,7 @@ function Audience() {
             <div key={it.n} className="flex gap-4 sm:gap-5">
               <div className="text-gradient-brand shrink-0 font-mono text-2xl font-bold">{it.n}</div>
               <div>
-                <h3 className="font-serif text-xl leading-tight sm:text-2xl">{it.t}</h3>
+                <h3 className="font-sans text-xl font-semibold leading-tight sm:text-2xl">{it.t}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-foreground/70 sm:text-base">
                   {it.d}
                 </p>
@@ -330,11 +330,7 @@ function ProgramCard({
         />
       </div>
 
-      <h3 className="mt-5 max-w-[60%] font-serif text-3xl leading-tight sm:mt-6 sm:max-w-none sm:text-4xl">
-        {title.split(" ").map((w, i) => (
-          <span key={i} className="block">{w}</span>
-        ))}
-      </h3>
+      <h3 className="mt-5 font-serif text-xl leading-tight max-w-[58%] sm:max-w-none sm:mt-6 sm:text-4xl whitespace-nowrap">{title}</h3>
 
       <div className="border-magenta mt-5 border-l-4 pl-4 text-[15px] leading-relaxed text-foreground/80 sm:text-base">
         {intro}
