@@ -106,6 +106,14 @@
   .bg-gold-soft { background-color: var(--gold-soft); }
   .bg-coral-soft { background-color: var(--coral-soft); }
   .bg-violet-soft { background-color: var(--violet-soft); }
+  .bg-coral { background-color: var(--coral); }
+  .bg-teal { background-color: var(--teal); }
+  .text-coral { color: var(--coral); }
+  .text-teal { color: var(--teal); }
+  .text-magenta { color: var(--magenta); }
+  .border-teal { border-color: var(--teal); }
+  .border-coral { border-color: var(--coral); }
+
 
   .bg-gradient-brand { background-image: var(--gradient-brand); }
 
