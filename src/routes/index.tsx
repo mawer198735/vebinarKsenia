@@ -31,34 +31,53 @@ const NAV = [
   { href: "#faq", label: "FAQ" },
 ];
 
+function TopBar() {
+  return (
+    <div className="bg-gradient-brand fixed top-0 left-0 right-0 z-60 flex h-11 items-center justify-center gap-3 px-5">
+      <span className="font-serif text-base font-semibold text-white sm:text-lg">girlsvibecode</span>
+      <span className="rounded-full border border-white/70 px-6 py-1 font-sans text-[14px] font-medium text-white">
+        Вебинары · 5 и 6 июня
+      </span>
+    </div>
+  );
+}
+
 function Header() {
   const [open, setOpen] = useState(false);
-  return (
-    <header className="bg-gradient-brand sticky top-0 z-50 text-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-10 lg:px-16">
-        <span className="font-serif text-base font-semibold tracking-tight sm:text-lg">
-          girlsvibecode
-        </span>
+  const [scrolled, setScrolled] = useState(false);
 
-        <nav className="hidden items-center gap-6 text-[13px] font-medium md:flex">
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 80);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <header
+      className={`fixed left-0 right-0 z-50 bg-white/70 backdrop-blur-sm border-b border-foreground/10 transition-transform duration-300 ${scrolled ? "translate-y-0" : "-translate-y-full"}`}
+      style={{ top: "44px" }}
+    >
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-10 lg:px-16">
+        <nav className="hidden items-center gap-6 text-[13px] font-medium md:flex text-foreground">
           {NAV.map((n) => (
-            <a key={n.href} href={n.href} className="opacity-90 transition hover:opacity-100">
+            <a key={n.href} href={n.href} className="opacity-70 transition hover:opacity-100">
               {n.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 md:ml-auto">
           <a
             href="#pricing"
-            className="hidden rounded-full bg-white px-4 py-1.5 text-[13px] font-semibold text-foreground transition hover:opacity-90 sm:inline-flex"
+            className="hidden rounded-full bg-gradient-brand px-4 py-1.5 text-[13px] font-semibold text-white transition hover:opacity-90 sm:inline-flex"
           >
             Записаться →
           </a>
           <button
             type="button"
             aria-label="Меню"
-            className="md:hidden inline-flex items-center justify-center rounded-full bg-white/20 p-2"
+            className="md:hidden inline-flex items-center justify-center rounded-full bg-foreground/10 p-2"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X size={18} /> : <Menu size={18} />}
@@ -67,14 +86,14 @@ function Header() {
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-white/20 bg-gradient-brand">
+        <div className="md:hidden border-t border-foreground/10 bg-white">
           <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-3">
             {NAV.map((n) => (
               <a
                 key={n.href}
                 href={n.href}
                 onClick={() => setOpen(false)}
-                className="rounded-md px-2 py-2 text-sm font-medium text-white/95 hover:bg-white/10"
+                className="rounded-md px-2 py-2 text-sm font-medium text-foreground/80 hover:bg-foreground/5"
               >
                 {n.label}
               </a>
@@ -82,7 +101,7 @@ function Header() {
             <a
               href="#pricing"
               onClick={() => setOpen(false)}
-              className="mt-2 rounded-full bg-white px-4 py-2 text-center text-sm font-semibold text-foreground"
+              className="mt-2 rounded-full bg-gradient-brand px-4 py-2 text-center text-sm font-semibold text-white"
             >
               Записаться →
             </a>
@@ -93,12 +112,11 @@ function Header() {
   );
 }
 
-function SectionLabel({ num, text }: { num: string; text: string }) {
+function SectionLabel({ num: _num, text }: { num: string; text: string }) {
   return (
-    <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-foreground/55">
-      <span className="text-gradient-brand font-semibold">// {num}</span>
-      <span className="bg-gradient-brand h-px w-10 opacity-60" />
-      <span>{text}</span>
+    <div className="mb-2">
+      <h2 className="font-serif text-3xl font-bold text-foreground sm:text-4xl">{text}</h2>
+      <div className="bg-gradient-brand mt-2 h-1 w-16 rounded-full" />
     </div>
   );
 }
@@ -113,22 +131,9 @@ function Hero() {
     >
       <CodeRain containerRef={sectionRef} />
       <div className="relative mx-auto w-full max-w-7xl px-5 py-10 sm:px-10 sm:py-14 lg:px-16">
-        <span className="inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-cream px-3 py-1 font-mono text-[11px] uppercase tracking-wider">
-          <span className="bg-gradient-brand h-1.5 w-1.5 animate-pulse rounded-full" />
-          Вебинары · 5 и 6 июня
-        </span>
 
         <h1 className="mt-6 font-serif text-[clamp(2.5rem,7vw,6rem)] leading-[1.05] tracking-tight text-foreground">
-          <span
-            className="font-bold"
-            style={{
-              background: "linear-gradient(90deg, #FF6890 0%, #FF8FA6 45%, #FFB872 100%)",
-              WebkitBackgroundClip: "text",
-              backgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              color: "transparent",
-            }}
-          >Claude&nbsp;Code:</span>
+          <span className="font-bold text-gradient-brand">Claude&nbsp;Code:</span>
           <br />
           <span className="font-normal">базовый минимум и</span>
           <br />
@@ -197,12 +202,12 @@ function Audience() {
     {
       n: "02",
       t: "Пробовала, но застряла",
-      d: "Открывала Claude Code, Cursor. Сломалось на установке, запуталась в контексте, непонятно что дальше. Закрыла и не возвращалась",
+      d: "Открывала Claude Code, Cursor. Сломалось на установке, запуталась в контексте. Закрыла и не возвращалась",
     },
     {
       n: "03",
       t: "Зависишь от исполнителей",
-      d: "Маркетолог, продакт, коуч, методист или предприниматель — для каждой своей идеи нужно искать разработчика, дизайнера, SMM",
+      d: "Маркетолог, продакт, коуч, фаундер — для каждой идеи нужно искать разработчика, дизайнера, SMM",
     },
     {
       n: "04",
@@ -398,7 +403,7 @@ function Program() {
             badgeAlt="Pixel-art маникюр — превосходство"
             num="01"
             title="Базовый минимум"
-            date="5 июня · 18:00 · 1,5 часа + Q&A · €50"
+            date="5 июня · 18:00 · 1,5 часа + Q&A"
             intro="Как перестать объяснять AI одно и то же по кругу, платить подрядчикам за мелкие задачи, которые теперь закроешь сама, и нервничать из-за дел которые копятся неделями"
             items={w1}
             bonus="Skills, MCP, Cursor, Claude Code, Obsidian"
@@ -411,7 +416,7 @@ function Program() {
             badgeAlt="Pixel-art победительница в короне"
             num="02"
             title="Роскошный максимум"
-            date="6 июня · 18:00 · 1,5 часа + Q&A · €50"
+            date="6 июня · 18:00 · 1,5 часа + Q&A"
             intro="Как нетехническому специалисту вайбкодить работающие проекты, которые не выглядят собранными «на коленке» и потенциально можно масштабировать"
             items={w2}
             bonus="список 100 идей что можно создать с Claude Code"
@@ -429,9 +434,8 @@ function Pricing() {
   return (
     <div id="pricing">
       {/* Заголовок */}
-      <div className="mt-14 text-center sm:mt-16">
-        <h3 className="font-serif text-2xl sm:text-3xl">Выбери свой формат</h3>
-        <p className="mt-2 text-sm text-foreground/60">Один вебинар — €50. Оба сразу — €90, экономия €10.</p>
+      <div className="mt-14 mb-8 text-center sm:mt-16">
+        <h2 className="font-serif text-3xl font-bold text-foreground sm:text-4xl">Выбери свой формат</h2>
       </div>
 
       <div className="mt-6 grid gap-5 md:grid-cols-3">
@@ -781,20 +785,14 @@ function Final() {
                 настройка, которая экономит первые недели мучений.
               </p>
             </div>
-            <form className="bg-cream mt-8 flex flex-col gap-2 rounded-3xl p-1.5 ring-1 ring-foreground/15 sm:flex-row sm:rounded-full">
-              <input
-                type="email"
-                required
-                placeholder="you@example.com"
-                className="flex-1 rounded-full bg-transparent px-4 py-2.5 text-sm outline-none placeholder:text-foreground/40"
-              />
+            <div className="mt-8">
               <button
-                type="submit"
-                className="bg-gradient-brand rounded-full px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+                type="button"
+                className="bg-gradient-brand inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_28px_-10px_oklch(0.66_0.25_350_/_55%)] transition hover:-translate-y-0.5 sm:px-7 sm:py-4"
               >
-                Получить
+                Получить бесплатный гайд →
               </button>
-            </form>
+            </div>
           </div>
         </div>
       </div>
@@ -849,7 +847,8 @@ function Footer() {
 
 function Index() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground pt-11">
+      <TopBar />
       <Header />
       <Hero />
       <Audience />
