@@ -119,7 +119,16 @@ function Hero() {
         </span>
 
         <h1 className="mt-6 font-serif text-[clamp(2.5rem,7vw,6rem)] leading-[1.05] tracking-tight text-foreground">
-          <span className="font-bold text-gradient-brand">Claude&nbsp;Code:</span>
+          <span
+            className="font-bold"
+            style={{
+              background: "linear-gradient(90deg, #FF6890 0%, #FF8FA6 45%, #FFB872 100%)",
+              WebkitBackgroundClip: "text",
+              backgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              color: "transparent",
+            }}
+          >Claude&nbsp;Code:</span>
           <br />
           <span className="font-normal">базовый минимум и</span>
           <br />
