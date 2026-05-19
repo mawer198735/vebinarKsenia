@@ -118,12 +118,14 @@ function Hero() {
           Живые вебинары · 5 и 6 июня
         </span>
 
-        <h1 className="mt-6 font-serif text-[clamp(2.25rem,6.5vw,5.5rem)] leading-[1.04] tracking-tight">
-          <span className="text-gradient-brand">Claude&nbsp;Code:</span>{" "}
-          <span className="whitespace-nowrap">базовый&nbsp;минимум и</span>
+        <h1 className="mt-6 font-serif text-[clamp(2.5rem,7vw,6rem)] leading-[1.05] tracking-tight text-foreground">
+          <span className="font-bold text-gradient-brand">Claude&nbsp;Code:</span>
           <br />
-          роскошный&nbsp;максимум
+          <span className="font-normal">базовый минимум и</span>
+          <br />
+          <span className="font-normal">роскошный максимум</span>
         </h1>
+
 
         <p className="mt-6 max-w-2xl text-base text-foreground/70 sm:text-lg md:text-xl">
           Слишком сложно, нет времени, не для тебя — знакомо?{" "}
