@@ -72,7 +72,7 @@
   --coral: #FFB872;
   --teal: #7FD0BE;
 
-  --gradient-brand: linear-gradient(135deg, #FF6890, #FFB872 55%, #7FD0BE);
+  --gradient-brand: linear-gradient(90deg, #FF6890 0%, #FF8FA6 35%, #BDB7CE 65%, #7FD0BE 100%);
 
   /* tinted soft surfaces */
   --pink-soft: #ffe4ed;
