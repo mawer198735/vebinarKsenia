@@ -329,7 +329,7 @@ function ProgramCard({
       <div className="mt-2 font-mono text-[11px] text-foreground/55">{date}</div>
 
       <div
-        className={`pointer-events-none absolute top-12 right-4 h-24 w-24 sm:top-14 sm:right-6 sm:h-28 sm:w-28 ${badgeClass}`}
+        className={`pointer-events-none absolute top-20 right-4 h-16 w-16 sm:top-20 sm:right-6 sm:h-20 sm:w-20 ${badgeClass}`}
       >
         <img
           src={badge}
@@ -403,7 +403,7 @@ function Program() {
             items={w1}
             bonus="Skills, MCP, Cursor, Claude Code, Obsidian"
             bonusIcon="🛠️"
-            badgeClass="badge-nails"
+            badgeClass="badge-nails top-[72px] -scale-x-100 sm:top-20"
             bonusLabel="Инструменты"
           />
           <ProgramCard
@@ -415,7 +415,7 @@ function Program() {
             intro="Как нетехническому специалисту вайбкодить работающие проекты, которые не выглядят собранными «на коленке» и потенциально можно масштабировать"
             items={w2}
             bonus="список 100 идей что можно создать с Claude Code"
-            badgeClass="badge-crown"
+            badgeClass="badge-crown h-[70px] w-[70px] sm:h-[88px] sm:w-[88px]"
           />
         </div>
 
