@@ -35,10 +35,11 @@
   --color-cream: var(--cream);
   --color-magenta: var(--magenta);
   --color-teal: var(--teal);
+  --color-coral: var(--coral);
 
-  --font-serif: "DM Serif Display", ui-serif, Georgia, serif;
-  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
@@ -46,12 +47,12 @@
 
   /* base */
   --background: oklch(0.985 0.005 90);
-  --foreground: oklch(0.18 0.02 280);
+  --foreground: #1A3A2E;
   --card: oklch(1 0 0);
   --card-foreground: var(--foreground);
   --popover: oklch(1 0 0);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.66 0.25 350);
+  --primary: #FF6890;
   --primary-foreground: oklch(0.99 0 0);
   --secondary: oklch(0.96 0.01 280);
   --secondary-foreground: var(--foreground);
@@ -67,18 +68,20 @@
 
   /* brand */
   --cream: #fcfbf8;
-  --magenta: oklch(0.66 0.25 350);
-  --teal: oklch(0.78 0.13 195);
+  --magenta: #FF6890;
+  --coral: #FFB872;
+  --teal: #7FD0BE;
 
-  --gradient-brand: linear-gradient(135deg, var(--magenta), var(--teal));
+  --gradient-brand: linear-gradient(135deg, #FF6890, #FFB872 55%, #7FD0BE);
 
   /* tinted soft surfaces */
-  --pink-soft: oklch(0.95 0.04 350);
-  --mint-soft: oklch(0.94 0.06 175);
+  --pink-soft: #ffe4ed;
+  --mint-soft: #d8f1e8;
   --sky-soft: oklch(0.94 0.05 230);
-  --gold-soft: oklch(0.95 0.06 85);
-  --coral-soft: oklch(0.93 0.06 30);
+  --gold-soft: #ffe9d1;
+  --coral-soft: #ffe1c8;
   --violet-soft: oklch(0.94 0.04 295);
+
 }
 
 @layer base {
