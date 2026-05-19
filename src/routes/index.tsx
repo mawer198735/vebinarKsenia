@@ -333,20 +333,20 @@ function ProgramCard({
       </div>
       <div className="mt-2 font-mono text-[11px] text-foreground/55">{date}</div>
 
-      <div
-        className={`pointer-events-none absolute top-20 right-4 h-16 w-16 sm:top-20 sm:right-6 sm:h-20 sm:w-20 ${badgeClass}`}
-      >
-        <img
-          src={badge}
-          alt={badgeAlt}
-          loading="lazy"
-          width={512}
-          height={512}
-          className="w-full h-full object-contain drop-shadow-xl"
-        />
+      <div className={`pointer-events-none absolute top-20 right-4 sm:top-20 sm:right-6 ${badgeClass}`}>
+        <div className="h-20 w-20 sm:h-24 sm:w-24">
+          <img
+            src={badge}
+            alt={badgeAlt}
+            loading="lazy"
+            width={512}
+            height={512}
+            className="w-full h-full object-contain drop-shadow-xl"
+          />
+        </div>
       </div>
 
-      <h3 className="mt-5 font-serif text-xl leading-tight max-w-[58%] sm:max-w-none sm:mt-6 sm:text-4xl whitespace-nowrap">{title}</h3>
+      <h3 className="mt-5 font-serif text-xl leading-tight max-w-[58%] sm:max-w-none sm:mt-6 sm:text-3xl whitespace-nowrap">{title}</h3>
 
       <div className="border-magenta mt-5 border-l-4 pl-4 text-[15px] leading-relaxed text-foreground/80 sm:text-base">
         {intro}
@@ -420,7 +420,7 @@ function Program() {
             intro="Как нетехническому специалисту вайбкодить работающие проекты, которые не выглядят собранными «на коленке» и потенциально можно масштабировать"
             items={w2}
             bonus="список 100 идей что можно создать с Claude Code"
-            badgeClass="badge-crown h-[70px] w-[70px] sm:h-[88px] sm:w-[88px]"
+            badgeClass="badge-crown"
           />
         </div>
 
