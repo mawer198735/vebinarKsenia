@@ -36,9 +36,9 @@ function Header() {
   return (
     <header className="bg-gradient-brand sticky top-0 z-50 text-white">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-10 lg:px-16">
-        <a href="#top" className="font-serif text-base font-semibold tracking-tight sm:text-lg">
+        <span className="font-serif text-base font-semibold tracking-tight sm:text-lg">
           girlsvibecode
-        </a>
+        </span>
 
         <nav className="hidden items-center gap-6 text-[13px] font-medium md:flex">
           {NAV.map((n) => (
@@ -53,7 +53,7 @@ function Header() {
             href="#pricing"
             className="hidden rounded-full bg-white px-4 py-1.5 text-[13px] font-semibold text-foreground transition hover:opacity-90 sm:inline-flex"
           >
-            Забронировать →
+            Записаться →
           </a>
           <button
             type="button"
@@ -84,7 +84,7 @@ function Header() {
               onClick={() => setOpen(false)}
               className="mt-2 rounded-full bg-white px-4 py-2 text-center text-sm font-semibold text-foreground"
             >
-              Забронировать →
+              Записаться →
             </a>
           </nav>
         </div>
@@ -115,7 +115,7 @@ function Hero() {
       <div className="relative mx-auto w-full max-w-7xl px-5 py-10 sm:px-10 sm:py-14 lg:px-16">
         <span className="inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-cream px-3 py-1 font-mono text-[11px] uppercase tracking-wider">
           <span className="bg-gradient-brand h-1.5 w-1.5 animate-pulse rounded-full" />
-          Живые вебинары · 5 и 6 июня
+          Вебинары · 5 и 6 июня
         </span>
 
         <h1 className="mt-6 font-serif text-[clamp(2.5rem,7vw,6rem)] leading-[1.05] tracking-tight text-foreground">
@@ -138,7 +138,7 @@ function Hero() {
 
         <p className="mt-6 max-w-2xl text-base text-foreground/70 sm:text-lg md:text-xl">
           Слишком сложно, нет времени, не для тебя — знакомо?{" "}
-          <span className="bg-mint-soft px-1">Два вебинара</span> чтобы это исправить.
+          <span className="bg-mint-soft px-1">Два вебинара</span> чтобы это исправить
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
@@ -192,28 +192,28 @@ function Audience() {
     {
       n: "01",
       t: "Не понятно, как начать",
-      d: "Есть проект или идея — бот, лендинг, автоматизация — но непонятно, как к нему подойти.",
+      d: "Есть проект или идея — бот, лендинг, автоматизация — но непонятно, как к нему подойти",
     },
     {
       n: "02",
       t: "Пробовала, но застряла",
-      d: "Открывала Claude Code, Cursor. Сломалось на установке, запуталась в контексте, непонятно что дальше. Закрыла и не возвращалась.",
+      d: "Открывала Claude Code, Cursor. Сломалось на установке, запуталась в контексте, непонятно что дальше. Закрыла и не возвращалась",
     },
     {
       n: "03",
       t: "Зависишь от исполнителей",
-      d: "Маркетолог, продакт, коуч, методист или предприниматель — для каждой своей идеи нужно искать разработчика, дизайнера, SMM.",
+      d: "Маркетолог, продакт, коуч, методист или предприниматель — для каждой своей идеи нужно искать разработчика, дизайнера, SMM",
     },
     {
       n: "04",
       t: "Боишься что поздно",
-      d: "Снова откладываешь. Слишком сложно, нет времени, не для тебя — пока коллеги пилят проекты, ты наблюдаешь.",
+      d: "Снова откладываешь. Слишком сложно, нет времени, не для тебя — пока коллеги пилят проекты, ты наблюдаешь",
     },
   ];
   return (
     <section id="audience" className="bg-white border-t border-foreground/10">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-10 sm:py-20 lg:px-16">
-        <SectionLabel num="03" text="Для кого" />
+        <SectionLabel num="03" text="Для тебя, если" />
         <div className="mt-10 grid gap-x-12 gap-y-8 sm:gap-x-16 sm:gap-y-10 md:grid-cols-2">
           {items.map((it) => (
             <div key={it.n} className="flex gap-4 sm:gap-5">
@@ -531,10 +531,9 @@ function Author() {
                 .
               </p>
               <p className="mt-3 text-[15px] leading-relaxed text-foreground/80 sm:text-base">
-                Провела три потока ИИ-Мастерской — программы на 5 недель где участницы
-                с нуля собирают свои AI-проекты. Все три потока —{" "}
-                <span className="bg-mint-soft px-1">sold out</span>. Эти вебинары —
-                формат поменьше, в котором я даю самое важное из мастерской.
+                Провела два потока ИИ-Мастерской — программы на 5 недель где участницы
+                с нуля собирают свои AI-проекты. Оба потока —{" "}
+                <span className="bg-mint-soft px-1">sold out</span>. Вебинары для тех, кто не успел записаться на Мастерские или готов практиковаться в создании проектов самостоятельно.
               </p>
             </div>
           </div>
